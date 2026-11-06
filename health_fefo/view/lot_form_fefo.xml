@@ -1,9 +1,0 @@
-<?xml version="1.0"?>
-<!-- Vista heredada para mostrar el campo expiry_date en el formulario de stock.lot -->
-<form>
-    <!-- Insertamos etiqueta y campo de fecha de vencimiento tras el campo 'product' -->
-    <xpath expr="/form/field[@name='product']" position="after">
-        <label name="expiry_date"/>
-        <field name="expiry_date"/>
-    </xpath>
-</form>
