@@ -8,9 +8,15 @@ def register():
     """Registra los modelos del módulo en el pool de Tryton."""
     from trytond.pool import Pool
     from . import stock_fefo
+    from . import stock_lot_fefo
 
     Pool.register(
         stock_fefo.ProductStockLevel,
+        module='health_fefo',
+        type_='model',
+    )
+    Pool.register(
+        stock_lot_fefo.Lot,
         module='health_fefo',
         type_='model',
     )

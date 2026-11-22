@@ -29,5 +29,12 @@
 
         <menuitem parent="stock.menu_configuration" action="act_product_stock_level"
             id="menu_product_stock_level" sequence="50"/>
+
+        <!-- Semáforo FEFO en lista de lotes -->
+        <record model="ir.ui.view" id="lot_view_tree_fefo">
+            <field name="model">stock.lot</field>
+            <field name="inherit" ref="stock_lot.lot_view_tree"/>
+            <field name="name">lot_tree_fefo</field>
+        </record>
     </data>
 </tryton>
