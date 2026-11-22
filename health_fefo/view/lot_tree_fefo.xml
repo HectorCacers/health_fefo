@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <data>
     <xpath expr="/tree" position="replace_attributes">
-        <tree visual="danger:semaforo == 'rojo';warning:semaforo == 'amarillo';success:semaforo == 'verde'"/>
+        <tree visual="if(Eval('semaforo') == 'rojo', 'danger', if(Eval('semaforo') == 'amarillo', 'warning', if(Eval('semaforo') == 'verde', 'success', '')))"/>
     </xpath>
     <xpath expr="/tree/field[@name='expiration_date']" position="after">
         <field name="semaforo"/>
