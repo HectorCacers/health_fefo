@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<tree>
+    <field name="product"/>
+    <field name="location"/>
+    <field name="min_quantity"/>
+    <field name="security_quantity"/>
+    <field name="max_quantity"/>
+    <field name="unit"/>
+    <field name="active"/>
+</tree>

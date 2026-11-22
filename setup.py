@@ -9,6 +9,8 @@ setup(
     package_data={
         'health_fefo': [
             'tryton.cfg',
+            '*.xml',
+            'view/*.xml',
         ],
     },
     entry_points={

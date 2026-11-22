@@ -54,6 +54,22 @@ class TestFefo(unittest.TestCase):
         self.assertEqual(asignaciones, [(1, 5)])
         self.assertEqual(faltante, 5)
 
+    def test_seleccion_multiple_lotes(self):
+        hoy = date(2026, 11, 5)
+        lotes = [(1, date(2026, 12, 1), 3), (2, date(2026, 12, 15), 5), (3, date(2027, 1, 1), 10)]
+        ordenados = fefo.ordenar_lotes_fefo(lotes, hoy)
+        asignaciones, faltante = fefo.seleccionar_lotes(ordenados, 7)
+        self.assertEqual(asignaciones, [(1, 3), (2, 4)])
+        self.assertEqual(faltante, 0)
+
+    def test_seleccion_cantidad_cero(self):
+        hoy = date(2026, 11, 5)
+        lotes = [(1, date(2026, 12, 1), 5)]
+        ordenados = fefo.ordenar_lotes_fefo(lotes, hoy)
+        asignaciones, faltante = fefo.seleccionar_lotes(ordenados, 0)
+        self.assertEqual(asignaciones, [])
+        self.assertEqual(faltante, 0)
+
 
 if __name__ == '__main__':
     unittest.main()

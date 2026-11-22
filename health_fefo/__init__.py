@@ -1,7 +1,17 @@
 # Módulo health_fefo - Extensión para FEFO (First Expired, First Out)
-# Usa expiration_date añadido por health_stock. Sin modelos propios por ahora.
+# Usa expiration_date añadido por health_stock. Incluye lógica pura y modelos Tryton.
+
+__all__ = ['register']
 
 
 def register():
     """Registra los modelos del módulo en el pool de Tryton."""
-    pass
+    from trytond.pool import Pool
+    from . import stock_fefo
+
+    Pool.register(
+        stock_fefo.ProductStockLevel,
+        module='health_fefo',
+        type_='model',
+    )
+

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<form>
+    <label name="product"/>
+    <field name="product"/>
+    <label name="location"/>
+    <field name="location"/>
+    <label name="active"/>
+    <field name="active"/>
+    <newline/>
+    <label name="min_quantity"/>
+    <field name="min_quantity"/>
+    <label name="unit"/>
+    <field name="unit"/>
+    <newline/>
+    <label name="max_quantity"/>
+    <field name="max_quantity"/>
+    <label name="security_quantity"/>
+    <field name="security_quantity"/>
+    <newline/>
+    <separator name="note" colspan="4"/>
+    <field name="note" colspan="4"/>
+</form>

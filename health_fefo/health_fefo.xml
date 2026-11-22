@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<tryton>
+    <data>
+        <record model="ir.ui.view" id="product_stock_level_view_form">
+            <field name="model">health_fefo.product_stock_level</field>
+            <field name="type">form</field>
+            <field name="name">product_stock_level_form</field>
+        </record>
+        <record model="ir.ui.view" id="product_stock_level_view_tree">
+            <field name="model">health_fefo.product_stock_level</field>
+            <field name="type">tree</field>
+            <field name="name">product_stock_level_tree</field>
+        </record>
+
+        <record model="ir.action.act_window" id="act_product_stock_level">
+            <field name="name">Niveles de stock (min/max/seguridad)</field>
+            <field name="res_model">health_fefo.product_stock_level</field>
+        </record>
+        <record model="ir.action.act_window.view" id="act_product_stock_level_view1">
+            <field name="sequence" eval="10"/>
+            <field name="view" ref="product_stock_level_view_tree"/>
+            <field name="act_window" ref="act_product_stock_level"/>
+        </record>
+        <record model="ir.action.act_window.view" id="act_product_stock_level_view2">
+            <field name="sequence" eval="20"/>
+            <field name="view" ref="product_stock_level_view_form"/>
+            <field name="act_window" ref="act_product_stock_level"/>
+        </record>
+
+        <menuitem parent="stock.menu_configuration" action="act_product_stock_level"
+            id="menu_product_stock_level" sequence="50"/>
+    </data>
+</tryton>
