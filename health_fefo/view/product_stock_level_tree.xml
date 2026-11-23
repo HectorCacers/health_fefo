@@ -1,10 +1,13 @@
 <?xml version="1.0"?>
-<tree>
+<tree visual='{"__class__": "If", "c": {"__class__": "Less", "s1": {"__class__": "Eval", "v": "cantidad_actual", "d": 0}, "s2": {"__class__": "Eval", "v": "security_quantity", "d": 0}, "e": true}, "t": "danger", "e": {"__class__": "If", "c": {"__class__": "Less", "s1": {"__class__": "Eval", "v": "cantidad_actual", "d": 0}, "s2": {"__class__": "Eval", "v": "min_quantity", "d": 0}, "e": true}, "t": "warning", "e": ""}}'>
     <field name="product"/>
     <field name="location"/>
+    <field name="cantidad_actual"/>
     <field name="min_quantity"/>
     <field name="security_quantity"/>
     <field name="max_quantity"/>
+    <field name="alerta"/>
+    <field name="dias_agotamiento"/>
     <field name="unit"/>
     <field name="active"/>
 </tree>
