@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<tree visual='{"__class__": "If", "c": {"__class__": "Less", "s1": {"__class__": "Eval", "v": "cantidad_actual", "d": 0}, "s2": {"__class__": "Eval", "v": "security_quantity", "d": 0}, "e": true}, "t": "danger", "e": {"__class__": "If", "c": {"__class__": "Less", "s1": {"__class__": "Eval", "v": "cantidad_actual", "d": 0}, "s2": {"__class__": "Eval", "v": "min_quantity", "d": 0}, "e": true}, "t": "warning", "e": ""}}'>
+<tree visual='{"__class__": "If", "c": {"__class__": "Less", "s1": {"__class__": "Eval", "v": "cantidad_actual", "d": 0}, "s2": {"__class__": "Eval", "v": "security_quantity", "d": 0}, "e": false}, "t": "danger", "e": {"__class__": "If", "c": {"__class__": "Less", "s1": {"__class__": "Eval", "v": "cantidad_actual", "d": 0}, "s2": {"__class__": "Eval", "v": "min_quantity", "d": 0}, "e": false}, "t": "warning", "e": ""}}'>
     <field name="product"/>
     <field name="location"/>
     <field name="cantidad_actual"/>
