@@ -43,6 +43,8 @@ class ProductStockLevel(ModelSQL, ModelView):
         'get_cantidad_actual')
     alerta = fields.Function(
         fields.Char("Alerta"), 'get_alerta')
+    estado = fields.Function(
+        fields.Char("Estado"), 'get_estado')
     dias_agotamiento = fields.Function(
         fields.Float("Días hasta agotarse"), 'get_dias_agotamiento')
 
@@ -111,6 +113,13 @@ class ProductStockLevel(ModelSQL, ModelView):
             actual = r.cantidad_actual
             result[r.id] = alertas.texto_alerta_stock(actual, r.min_quantity)
         return result
+
+    @classmethod
+    def get_estado(cls, records, name):
+        return {
+            r.id: alertas.estado_stock(
+                r.cantidad_actual, r.min_quantity, r.security_quantity)
+            for r in records}
 
     @classmethod
     def get_dias_agotamiento(cls, records, name):

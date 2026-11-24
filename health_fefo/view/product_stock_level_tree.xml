@@ -6,8 +6,9 @@
     <field name="min_quantity"/>
     <field name="security_quantity"/>
     <field name="max_quantity"/>
-    <field name="alerta"/>
-    <field name="dias_agotamiento"/>
+    <field name="alerta" width="180"/>
+    <field name="estado"/>
+    <field name="dias_agotamiento" width="130"/>
     <field name="unit"/>
     <field name="active"/>
 </tree>

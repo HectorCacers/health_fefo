@@ -21,6 +21,25 @@ def texto_alerta_stock(cantidad_actual, min_quantity):
     return ''
 
 
+def estado_stock(cantidad_actual, min_quantity, security_quantity):
+    """
+    Devuelve "Crítico" si cantidad_actual <= security_quantity, "Bajo" si
+    cantidad_actual <= min_quantity, y vacío en otro caso.
+    Un umbral None o 0 se considera sin configurar (igual que la vista).
+    """
+    if cantidad_actual is None:
+        return ''
+    try:
+        actual = float(cantidad_actual)
+    except Exception:
+        return ''
+    if security_quantity and actual <= float(security_quantity):
+        return 'Crítico'
+    if min_quantity and actual <= float(min_quantity):
+        return 'Bajo'
+    return ''
+
+
 def dias_hasta_agotamiento(cantidad_actual, consumos, fecha_inicio, fecha_fin):
     """
     Calcula días hasta agotarse usando tasa de consumo en el periodo.
