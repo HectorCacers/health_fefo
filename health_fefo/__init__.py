@@ -9,6 +9,7 @@ def register():
     from trytond.pool import Pool
     from . import stock_fefo
     from . import stock_lot_fefo
+    from . import stock_move_fefo
 
     Pool.register(
         stock_fefo.ProductStockLevel,
@@ -17,6 +18,11 @@ def register():
     )
     Pool.register(
         stock_lot_fefo.Lot,
+        module='health_fefo',
+        type_='model',
+    )
+    Pool.register(
+        stock_move_fefo.Move,
         module='health_fefo',
         type_='model',
     )
