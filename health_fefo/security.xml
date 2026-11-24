@@ -92,6 +92,17 @@
             <field name="perm_delete" eval="False"/>
         </record>
 
+        <!-- stock.location: solo lectura para Áreas.
+             ir.model.access no filtra por tipo de ubicación. -->
+        <record model="ir.model.access" id="access_stock_location_areas">
+            <field name="model" search="[('model', '=', 'stock.location')]"/>
+            <field name="group" ref="group_fefo_areas"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_delete" eval="False"/>
+        </record>
+
         <!-- stock.move -->
         <record model="ir.model.access" id="access_stock_move_central">
             <field name="model" search="[('model', '=', 'stock.move')]"/>

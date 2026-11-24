@@ -59,6 +59,10 @@ que no pierda acceso a los niveles de stock.
   el estado ("Hecho", "Cancelar") modifican el movimiento, así que lo tiene
   que finalizar un usuario del almacén central o de "Stock". Si las áreas
   tienen que finalizar las salidas, hay que darles permiso de modificar.
+- **Menú "Registrar consumo":** es un menú de primer nivel que solo ve el
+  grupo Áreas. Muestra movimientos que salen de ubicaciones de tipo storage,
+  en borrador o hechos. El permiso sobre ubicaciones es de solo lectura, pero
+  no se limita a las de tipo storage.
 - **Menú de niveles:** el menú de niveles de stock está en
   Inventario → Configuración, que solo ven los usuarios de
   "Stock Administration". Los grupos FEFO tienen permiso sobre el modelo,
