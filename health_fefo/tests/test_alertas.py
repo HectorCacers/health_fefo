@@ -1,5 +1,6 @@
 import datetime
 import unittest
+from decimal import Decimal
 
 from health_fefo.alertas import dias_hasta_agotamiento, texto_alerta_stock
 
@@ -17,6 +18,11 @@ class TestAlertas(unittest.TestCase):
     def test_alerta_none(self):
         self.assertEqual(texto_alerta_stock(None, 5), "")
         self.assertEqual(texto_alerta_stock(5, None), "")
+
+    def test_alerta_minimo_cero(self):
+        self.assertEqual(texto_alerta_stock(0, 0), "")
+        self.assertEqual(texto_alerta_stock(-1, 0.0), "")
+        self.assertEqual(texto_alerta_stock(0, Decimal('0')), "")
 
     def test_alerta_decimal(self):
         self.assertEqual(texto_alerta_stock(2.5, 5), "Solo quedan 2.5 u")

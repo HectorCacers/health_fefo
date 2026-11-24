@@ -7,7 +7,7 @@ def texto_alerta_stock(cantidad_actual, min_quantity):
     """
     Devuelve "Solo quedan X u" si cantidad_actual <= min_quantity; vacío en otro caso.
     """
-    if cantidad_actual is None or min_quantity is None:
+    if cantidad_actual is None or not min_quantity:
         return ''
     try:
         actual = float(cantidad_actual)
