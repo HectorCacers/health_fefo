@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<!-- Grupos y permisos de health_fefo.
+     ir.model.access combina permisos con OR (Max) entre todos los grupos
+     del usuario y las reglas sin grupo. Un modelo sin ninguna regla queda
+     con acceso total para todos. Ver docs/permisos.md. -->
+<tryton>
+    <data>
+        <!-- Grupos -->
+        <record model="res.group" id="group_fefo_central">
+            <field name="name">FEFO - Almacén central</field>
+        </record>
+        <record model="res.group" id="group_fefo_areas">
+            <field name="name">FEFO - Áreas</field>
+        </record>
+
+        <!-- El usuario admin entra al grupo central para no perder acceso
+             a los niveles de stock al aplicar la regla por defecto. -->
+        <record model="res.user-res.group" id="user_admin_group_fefo_central">
+            <field name="user" ref="res.user_admin"/>
+            <field name="group" ref="group_fefo_central"/>
+        </record>
+
+        <!-- health_fefo.product_stock_level -->
+        <!-- Regla por defecto sin grupo: nadie más tiene acceso. -->
+        <record model="ir.model.access" id="access_product_stock_level">
+            <field name="model" search="[('model', '=', 'health_fefo.product_stock_level')]"/>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_delete" eval="False"/>
+        </record>
+        <record model="ir.model.access" id="access_product_stock_level_central">
+            <field name="model" search="[('model', '=', 'health_fefo.product_stock_level')]"/>
+            <field name="group" ref="group_fefo_central"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_delete" eval="True"/>
+        </record>
+        <record model="ir.model.access" id="access_product_stock_level_areas">
+            <field name="model" search="[('model', '=', 'health_fefo.product_stock_level')]"/>
+            <field name="group" ref="group_fefo_areas"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_delete" eval="False"/>
+        </record>
+
+        <!-- product.product -->
+        <record model="ir.model.access" id="access_product_product_central">
+            <field name="model" search="[('model', '=', 'product.product')]"/>
+            <field name="group" ref="group_fefo_central"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_delete" eval="True"/>
+        </record>
+        <!-- product.product depende de product.template (__access__):
+             sin esta regla el grupo central no puede crear productos. -->
+        <record model="ir.model.access" id="access_product_template_central">
+            <field name="model" search="[('model', '=', 'product.template')]"/>
+            <field name="group" ref="group_fefo_central"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_delete" eval="True"/>
+        </record>
+        <record model="ir.model.access" id="access_product_product_areas">
+            <field name="model" search="[('model', '=', 'product.product')]"/>
+            <field name="group" ref="group_fefo_areas"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_delete" eval="False"/>
+        </record>
+
+        <!-- stock.lot -->
+        <record model="ir.model.access" id="access_stock_lot_central">
+            <field name="model" search="[('model', '=', 'stock.lot')]"/>
+            <field name="group" ref="group_fefo_central"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_delete" eval="True"/>
+        </record>
+        <record model="ir.model.access" id="access_stock_lot_areas">
+            <field name="model" search="[('model', '=', 'stock.lot')]"/>
+            <field name="group" ref="group_fefo_areas"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_delete" eval="False"/>
+        </record>
+
+        <!-- stock.move -->
+        <record model="ir.model.access" id="access_stock_move_central">
+            <field name="model" search="[('model', '=', 'stock.move')]"/>
+            <field name="group" ref="group_fefo_central"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_delete" eval="True"/>
+        </record>
+        <record model="ir.model.access" id="access_stock_move_areas">
+            <field name="model" search="[('model', '=', 'stock.move')]"/>
+            <field name="group" ref="group_fefo_areas"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_delete" eval="False"/>
+        </record>
+    </data>
+</tryton>
