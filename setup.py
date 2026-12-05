@@ -10,6 +10,7 @@ setup(
         'health_fefo': [
             'tryton.cfg',
             '*.xml',
+            '*.fodt',
             'view/*.xml',
         ],
     },

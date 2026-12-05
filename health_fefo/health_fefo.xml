@@ -64,5 +64,19 @@
             <field name="menu" ref="menu_registrar_consumo"/>
             <field name="group" ref="group_fefo_areas"/>
         </record>
+
+        <!-- Reporte Factura de salida (envíos a cliente) -->
+        <record model="ir.action.report" id="report_factura_salida">
+            <field name="name">Factura de salida</field>
+            <field name="model">stock.shipment.out</field>
+            <field name="report_name">health_fefo.factura_salida</field>
+            <field name="report">health_fefo/factura_salida.fodt</field>
+            <field name="template_extension">odt</field>
+        </record>
+        <record model="ir.action.keyword" id="report_factura_salida_keyword">
+            <field name="keyword">form_print</field>
+            <field name="model">stock.shipment.out,-1</field>
+            <field name="action" ref="report_factura_salida"/>
+        </record>
     </data>
 </tryton>
