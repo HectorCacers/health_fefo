@@ -47,3 +47,23 @@ def dias_hasta_agotamiento(cantidad_actual, consumos, fecha_inicio, fecha_fin):
     """
     tasa = consumo.tasa_consumo_diaria(consumos, fecha_inicio, fecha_fin)
     return consumo.dias_hasta_agotamiento(cantidad_actual, tasa)
+
+
+ESTADOS_CON_REPOSICION = ('Crítico', 'Bajo')
+
+
+def cantidad_sugerida_reposicion(cantidad_actual, maximo, estado):
+    """
+    Cantidad sugerida a pedir para llegar al máximo configurado.
+    Si el estado es "Crítico" o "Bajo" y hay máximo: máximo − cantidad actual,
+    nunca menor que 0. Si el estado es Normal (o vacío) o no hay máximo
+    (None o 0, igual que los demás umbrales): None.
+    """
+    if estado not in ESTADOS_CON_REPOSICION or not maximo:
+        return None
+    try:
+        actual = float(cantidad_actual or 0)
+        maximo = float(maximo)
+    except Exception:
+        return None
+    return max(maximo - actual, 0.0)

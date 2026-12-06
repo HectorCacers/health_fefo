@@ -4,7 +4,7 @@ import datetime
 from trytond.model import ModelSQL, ModelView, fields
 from trytond.model.exceptions import ValidationError
 from trytond.pool import Pool
-from trytond.pyson import Eval
+from trytond.pyson import Eval, If
 from trytond.transaction import Transaction
 
 from . import alertas
@@ -47,6 +47,10 @@ class ProductStockLevel(ModelSQL, ModelView):
         fields.Char("Estado"), 'get_estado')
     dias_agotamiento = fields.Function(
         fields.Float("Días hasta agotarse"), 'get_dias_agotamiento')
+    cantidad_sugerida = fields.Function(
+        fields.Float("Cantidad sugerida a pedir",
+            digits=(16, Eval('unit_digits', 2))),
+        'get_cantidad_sugerida')
 
     @staticmethod
     def default_active():
@@ -120,6 +124,23 @@ class ProductStockLevel(ModelSQL, ModelView):
             r.id: alertas.estado_stock(
                 r.cantidad_actual, r.min_quantity, r.security_quantity)
             for r in records}
+
+    @classmethod
+    def get_cantidad_sugerida(cls, records, name):
+        return {
+            r.id: alertas.cantidad_sugerida_reposicion(
+                r.cantidad_actual, r.max_quantity, r.estado)
+            for r in records}
+
+    @classmethod
+    def view_attributes(cls):
+        # El servidor codifica este PYSON con PYSONEncoder al enviar la vista.
+        return super().view_attributes() + [
+            ('/tree', 'visual',
+                If(Eval('estado', '') == 'Crítico', 'danger',
+                    If(Eval('estado', '') == 'Bajo', 'warning', '')),
+                ['estado']),
+            ]
 
     @classmethod
     def get_dias_agotamiento(cls, records, name):
