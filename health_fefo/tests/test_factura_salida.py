@@ -3,7 +3,8 @@ from datetime import date
 from decimal import Decimal
 
 from health_fefo.factura_salida import (
-    SIN_DATO, costo_total, formatear_numero, linea_factura, texto,
+    MENSAJE_FALTA_AREA, SIN_DATO, SIN_LINEAS, avisos_sin_lineas, costo_total,
+    falta_area_destino, formatear_numero, linea_factura, texto, texto_area,
     texto_fecha, totales)
 
 
@@ -44,6 +45,22 @@ class TestTextos(unittest.TestCase):
         self.assertEqual(formatear_numero(Decimal('1234.5')), '1,234.50')
         self.assertEqual(formatear_numero(10, 0), '10')
         self.assertEqual(formatear_numero(Decimal('0.25'), 4), '0.2500')
+
+
+class TestTextoArea(unittest.TestCase):
+    def test_valor_normal(self):
+        self.assertEqual(texto_area('Farmacia de prueba'), 'Farmacia de prueba')
+
+    def test_quita_espacios_sobrantes(self):
+        self.assertEqual(texto_area('  Emergencia  '), 'Emergencia')
+
+    def test_vacio(self):
+        self.assertEqual(texto_area(None), SIN_DATO)
+        self.assertEqual(texto_area(''), SIN_DATO)
+
+    def test_solo_espacios(self):
+        self.assertEqual(texto_area('   '), SIN_DATO)
+        self.assertEqual(texto_area('\t \n'), SIN_DATO)
 
 
 class TestLineaFactura(unittest.TestCase):
@@ -100,3 +117,37 @@ class TestTotales(unittest.TestCase):
         t = totales([])
         self.assertEqual(t['cantidad'], '0.00')
         self.assertEqual(t['costo_total'], '0.00')
+
+
+class TestAvisoSinLineas(unittest.TestCase):
+    def test_envio_sin_lineas_muestra_aviso(self):
+        self.assertEqual(avisos_sin_lineas([]), ['Sin líneas registradas'])
+        self.assertEqual(SIN_LINEAS, 'Sin líneas registradas')
+
+    def test_envio_sin_lineas_total_cero(self):
+        self.assertEqual(totales([])['costo_total'], '0.00')
+
+    def test_envio_con_lineas_sin_aviso(self):
+        linea = linea_factura('P01', 'Suero', 'u', None, None, 5,
+            Decimal('1.50'))
+        self.assertEqual(avisos_sin_lineas([linea]), [])
+
+
+class TestAreaObligatoriaAlAsignar(unittest.TestCase):
+    """Criterio que usa stock.shipment.out.assign para exigir el área."""
+
+    def test_area_vacia_falla(self):
+        self.assertTrue(falta_area_destino(None))
+        self.assertTrue(falta_area_destino(''))
+
+    def test_solo_espacios_falla(self):
+        self.assertTrue(falta_area_destino('   '))
+        self.assertTrue(falta_area_destino('\t \n'))
+
+    def test_area_valida_pasa(self):
+        self.assertFalse(falta_area_destino('Farmacia de prueba'))
+        self.assertFalse(falta_area_destino('  Emergencia  '))
+
+    def test_mensaje(self):
+        self.assertEqual(MENSAJE_FALTA_AREA,
+            'Indique el área de destino antes de asignar el envío.')

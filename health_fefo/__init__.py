@@ -10,6 +10,7 @@ def register():
     from . import stock_fefo
     from . import stock_lot_fefo
     from . import stock_move_fefo
+    from . import shipment_out_fefo
     from . import report_factura_salida
     from . import report_alertas_inventario
 
@@ -25,6 +26,7 @@ def register():
     )
     Pool.register(
         stock_move_fefo.Move,
+        shipment_out_fefo.ShipmentOut,
         module='health_fefo',
         type_='model',
     )

@@ -1,10 +1,13 @@
 # Lógica pura del reporte "Factura de salida" (sin dependencias de Tryton)
 from decimal import Decimal, ROUND_HALF_UP
 
-__all__ = ['SIN_DATO', 'texto', 'texto_fecha', 'costo_total',
-    'formatear_numero', 'linea_factura', 'totales']
+__all__ = ['SIN_DATO', 'SIN_LINEAS', 'texto', 'texto_area', 'texto_fecha',
+    'costo_total', 'formatear_numero', 'linea_factura', 'totales',
+    'avisos_sin_lineas', 'MENSAJE_FALTA_AREA', 'falta_area_destino']
 
 SIN_DATO = '—'
+SIN_LINEAS = 'Sin líneas registradas'
+MENSAJE_FALTA_AREA = 'Indique el área de destino antes de asignar el envío.'
 CENTAVOS = Decimal('0.01')
 
 
@@ -13,6 +16,20 @@ def texto(valor):
     if valor is None or valor == '':
         return SIN_DATO
     return str(valor)
+
+
+def texto_area(valor):
+    """Área de destino sin espacios sobrantes, o '—' si está vacía o solo
+    tiene espacios."""
+    if valor is None:
+        return SIN_DATO
+    return texto(str(valor).strip())
+
+
+def falta_area_destino(valor):
+    """True si el área de destino está vacía o solo tiene espacios: es el
+    mismo criterio con el que la factura muestra '—'."""
+    return texto_area(valor) == SIN_DATO
 
 
 def texto_fecha(fecha):
@@ -74,3 +91,11 @@ def totales(lineas):
         'valor_cantidad': cantidad,
         'valor_costo_total': costo,
         }
+
+
+def avisos_sin_lineas(lineas):
+    """Aviso para la tabla del reporte: una fila con 'Sin líneas registradas'
+    si el envío no tiene líneas, ninguna si las tiene."""
+    if lineas:
+        return []
+    return [SIN_LINEAS]

@@ -2,7 +2,9 @@
 from trytond.modules.company import CompanyReport
 from trytond.transaction import Transaction
 
-from .factura_salida import linea_factura, texto, texto_fecha, totales
+from .factura_salida import (
+    avisos_sin_lineas, linea_factura, texto, texto_area, texto_fecha,
+    totales)
 
 __all__ = ['FacturaSalida']
 
@@ -63,6 +65,10 @@ class FacturaSalida(CompanyReport):
         return texto(', '.join(partes))
 
     @classmethod
+    def area_destino(cls, shipment):
+        return texto_area(shipment.area_destino)
+
+    @classmethod
     def fecha(cls, shipment):
         return texto_fecha(shipment.effective_date or shipment.planned_date)
 
@@ -71,8 +77,10 @@ class FacturaSalida(CompanyReport):
         context = super().get_context(records, header, data)
         context['lineas'] = cls.lineas
         context['totales'] = totales
+        context['avisos_sin_lineas'] = avisos_sin_lineas
         context['origen'] = cls.origen
         context['destino'] = cls.destino
+        context['area_destino'] = cls.area_destino
         context['fecha'] = cls.fecha
         context['texto'] = texto
         return context
